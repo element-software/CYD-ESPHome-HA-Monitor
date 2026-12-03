@@ -129,6 +129,12 @@ describe("input_boolean LVGL widget generation", () => {
     expect(result).toContain("on_click:");
   });
 
+  it("toggles the entity via its substitution, not a hardcoded id", () => {
+    const result = generateLvglWidget(baseInputBoolean, 2, 100, 117, 68);
+    expect(result).toContain('entity_id: "${r1c1_entity}"');
+    expect(result).not.toContain("input_boolean.boost_hot_tub");
+  });
+
   it("does not generate switch.toggle for input_boolean type", () => {
     const result = generateLvglWidget(baseInputBoolean, 2, 100, 117, 68);
     expect(result).not.toContain("switch.toggle");

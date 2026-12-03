@@ -123,7 +123,7 @@ function getOnClickBlock(sensor: SensorConfig, validScreenIds: string[]): string
                 - homeassistant.action:
                     action: ${toggleAction}
                     data:
-                      entity_id: "${sensor.entity}"`;
+                      entity_id: "\${${sensor.id}_entity}"`;
   }
   if (sensor.type === "action") {
     return `
