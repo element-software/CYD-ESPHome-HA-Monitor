@@ -142,7 +142,7 @@ display:
     dc_pin: ${p.tftDc}
     auto_clear_enabled: false
     invert_colors: ${invertColors}
-    color_order: ${colorOrder}
+    color_order: ${colorOrder} # red and blue swapped on your panel? use ${colorOrder === "BGR" ? "RGB" : "BGR"}
     dimensions:
       width: ${displayWidth}
       height: ${displayHeight}
