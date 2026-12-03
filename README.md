@@ -196,6 +196,17 @@ display:
 
 If you use the [web config generator](https://cheapyellowdisplay.co.uk/), open **Display Settings** and turn off **Swap X/Y axes**, then copy the updated YAML.
 
+**Red and blue swapped (colours don't match the generator preview)**
+
+Some CYD panels use a different colour order. Under `display:`, change `color_order` from `RGB` to `BGR` and re-flash:
+
+```yaml
+display:
+  color_order: BGR
+```
+
+In the [web config generator](https://cheapyellowdisplay.co.uk/), open **Display Settings** and set **Colour order** to **BGR**.
+
 **Landscape vs portrait:** this is a generator setting (**Display Settings → Orientation**), not `swap_xy`. Landscape emits 320×240 dimensions, a 3×2 (clock on) or 4×2 (clock hidden) LVGL grid, compact clock fonts, and SPI touch `swap_xy: true`. Swap X/Y stays a panel-variant knob for boards where the image is sideways or only 4 sensors show. Do not use `display.rotation` for this — the LVGL widget coordinates are rewritten for the new size.
 
 ## 🎨 How to Change Icons

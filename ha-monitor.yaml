@@ -173,7 +173,7 @@ display:
     dc_pin: GPIO2
     auto_clear_enabled: false
     invert_colors: false
-    color_order: RGB
+    color_order: RGB # red and blue swapped on your panel? use BGR
     dimensions:
       width: 240
       height: 320
